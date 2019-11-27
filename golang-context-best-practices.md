@@ -1,9 +1,28 @@
+# The Basics
 A go `context` is just a way to signal to an operation to stop, cleanup, and return as quickly as possible.
 See the [documentation](https://golang.org/pkg/context/) and [blog post](https://blog.golang.org/context) for a primer.
 
-# Key Information
+A context can be canceled or can time out (it can also hold values, but that's not recommended).
 
-The base context that everything runs in is the `context.Background()` context. This context never ends. If you need to create a cancellable (etc.) context, and don't have a context passed in (e.g., are in a `main` function), you should use `context.Background()` context as the parent.
+The base context is `context.Background()` context. This context never ends. If you need to create a cancellable (etc.) context, and don't have a context passed in (e.g., are in a `main` function), you should use `context.Background()` context as the parent. E.g.:
+
+```golang
+func main() {
+  ctx, cancel := context.WithCancel(context.Background())
+  ...
+}
+```
+
+All `context.With...` commands create a *new* child context. Cancelling this context or having this context time out will *not* impact the parent context but will timeout or cancel any future child contexts of this child.
+
+A context created with `context.With...` should **always** be canceled. To make sure this happens, write `defer cancel` after creation of the context. E.g.:
+
+```golang
+func main() {
+  ctx, cancel := context.WithCancel(context.Background())
+  defer cancel()
+}
+```
 
 You should **never** provide a `nil` context to a function expecting a context. If you are drafting code and don't know what context should be sent in, you can use the `context.TODO()` context. If you don't care about cancelling the operation, send the `context.Background()` context.
 
@@ -71,6 +90,8 @@ func longRunningProcess() error {
 }
 
 ```
+
+# Some references that helped inform the best practices
 
 https://golang.org/src/net/cgo_unix.go
 ```
