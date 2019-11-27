@@ -16,6 +16,30 @@ You should **never** provide a `nil` context to a function expecting a context. 
 
 ```golang
 
+func longRunningProcessWithContext(ctx context.Context) error {
+  // this checks if the context has completed before we start up the process
+  select {
+  case <-ctx.Done():
+    return ctx.Err() // or perhaps you'll wrap the error
+  default:
+    // ok
+  }
+
+  // create a receiver channel for whatever the return type is of the process.
+  // if the return type is compound, you may want to create a struct to create a
+  // channel for. Channels do not support tuples.
+  ch := make(chan error)
+  // start the long running process in a go routine and send its result to the
+  // created channel
+  go func() { ch <- longRunningProcess() }()
+
+  // handle whichever channel returns first.
+}
+
+func longRunningProcess() error {
+  // long running stuff
+}
+
 ```
 
 https://golang.org/src/net/cgo_unix.go
