@@ -16,6 +16,24 @@ You should **never** provide a `nil` context to a function expecting a context. 
 
 ```golang
 
+// this function calls a long running function that handles a context.
+// because the function handles the context, this function doesn't do any
+// additional context handling (unless it has other long running processes
+// it needs to handle).
+func someFunc(ctx context.Context) error {
+  // some code...
+
+  err := longRunningProcessWithContext(ctx)
+  if err != nil {
+    return err // or wrap the error
+  }
+
+  // other code...
+}
+
+// this function calls a long running process that does not handle a context
+// so this function needs to perform context handling around the long running
+// process.
 func longRunningProcessWithContext(ctx context.Context) error {
   // this checks if the context has completed before we start up the process
   select {
@@ -33,7 +51,19 @@ func longRunningProcessWithContext(ctx context.Context) error {
   // created channel
   go func() { ch <- longRunningProcess() }()
 
-  // handle whichever channel returns first.
+  // handle whichever channel returns first - the result channel for longRunningProcess
+  // or the context Done channel.
+  select {
+  case <-ctx.Done():
+    // note: we are letting the process just finish in the routine because there is no 
+    // way to cancel the process.
+    // it is possible that we may want two wrappers around the process: one that returns
+    // immediately once the context is complete so that the parent process can continue
+    // and one that let's the process finish and handles any necessary cleanup.
+    return ctx.Err() // or however you want to wrap the error
+  case err <- ch:
+    return err
+  }
 }
 
 func longRunningProcess() error {
