@@ -1,3 +1,23 @@
+A go `context` is just a way to signal to an operation to stop, cleanup, and return as quickly as possible.
+See the [documentation](https://golang.org/pkg/context/) and [blog post](https://blog.golang.org/context) for a primer.
+
+# Key Information
+
+The base context that everything runs in is the `context.Background()` context. This context never ends. If you need to create a cancellable (etc.) context, and don't have a context passed in (e.g., are in a `main` function), you should use `context.Background()` context as the parent.
+
+You should **never** provide a `nil` context to a function expecting a context. If you are drafting code and don't know what context should be sent in, you can use the `context.TODO()` context. If you don't care about cancelling the operation, send the `context.Background()` context.
+
+# Best Practices
+
+* A function should only take a context argument if there's a possibility that the function will be long running or spooling off long running processes.
+* Context handling should be done as close to the *actual* long running process as possible (example below).
+* If a function is calling something an operation takes in a context, let that operation do the context handling. There is no need to wrap the operation with additional context handling.
+* If a function is going to start a long running process, see how to manage the context for it in the example below.
+
+```golang
+
+```
+
 https://golang.org/src/net/cgo_unix.go
 ```
 	result := make(chan portLookupResult, 1)
