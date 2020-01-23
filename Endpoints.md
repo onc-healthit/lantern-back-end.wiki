@@ -20,7 +20,7 @@
 
 > **We propose to increase the number of providers with valid and current digital contact information available through NPPES by publicly reporting the names and NPIs of those providers who do not have digital contact information included in the NPPES system.** We propose to begin this public reporting in the second half of 2020, to allow individuals and facilities time to review their records in NPPES and update the system with appropriate digital contact information. We are also requesting comment from stakeholders on the most appropriate way to pursue this public reporting initiative, including where these names should be posted, with what frequency, and any other information stakeholders believe would be helpful.
 
-### Email from Mike Nosal on 1/22
+### Email 1/22
 
 Seems like CMS has a system for managing endpoint information through Health Information Handlers (HIHs):
 https://www.cms.gov/Research-Statistics-Data-and-Systems/Computer-Data-and-Systems/ESMD
@@ -56,5 +56,8 @@ VII.B.4.e.II PUBLICATION OF FHIR ENDPOINTS
 
 ## AHRQ
 
+### USHIK
+https://ushik.ahrq.gov/sif/workgroups/Provider_Directories?system=si
+https://www.ahrq.gov/cpi/about/otherwebsites/ushik.ahrq.gov/index.html
 
 ## Other resources
