@@ -1,5 +1,8 @@
 ## Endpoint Lists
 
+* [CareEvolution](https://fhirendpoints.github.io/)
+* [Epic](https://open.epic.com/MyApps/Endpoints)
+* [Cerner](https://github.com/cerner/ignite-endpoints)
 
 ## CMS
 
